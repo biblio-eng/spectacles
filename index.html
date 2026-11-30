@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- spectacles-vintus V43 GitHub — page Spectacles (charte néo-victorienne électrique + carte de présentation Vintus) -->
+<!-- spectacles-vintus V46 GitHub — page Spectacles (charte néo-victorienne électrique + carte de présentation Vintus) -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -77,9 +77,9 @@ p{margin:0 0 1em;max-width:68ch}
 /* ---------- Carte de présentation (modèle Vintus) ---------- */
 .pres{position:relative;height:clamp(460px,calc(100vh - 62px),1000px);overflow:hidden;display:grid;align-items:end;isolation:isolate;text-align:center}
 .pres .pic{position:absolute;inset:0;z-index:-2}
-.pres .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:zoom 24s ease-out forwards}
+.pres .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:zoom 60s cubic-bezier(.3,.15,.35,1) forwards;will-change:transform}
 .pres::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(33,28,25,.30) 0%,rgba(33,28,25,0) 30%,rgba(33,28,25,.55) 66%,var(--ebene) 100%)}
-@keyframes zoom{from{transform:scale(1.07)}to{transform:scale(1)}}
+@keyframes zoom{from{transform:scale(1.2)}to{transform:scale(1)}}
 .pres .txt{max-width:1000px;margin:0 auto;padding:0 max(5vw,16px) clamp(30px,6vh,64px)}
 .pres .rule{max-width:760px;margin:0 auto}
 .pres p,.pres h1{max-width:none;margin-left:auto;margin-right:auto}
@@ -226,6 +226,8 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:non
 .lb .arrow,.lb .close{z-index:3}
 .lb .player .wait{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:3px solid rgba(54,217,232,.2);border-top-color:var(--cyan);box-shadow:0 0 14px rgba(54,217,232,.35);opacity:0;pointer-events:none;transition:opacity .3s;animation:tourne 1s linear infinite}
 .lb .player.buffering .wait{opacity:1}
+.lb .player .pct{position:absolute;left:0;right:0;top:calc(50% + 40px);text-align:center;font:600 14px/1 'Special Elite',monospace;letter-spacing:.06em;color:var(--cyan);text-shadow:0 0 8px rgba(54,217,232,.6);opacity:0;pointer-events:none;transition:opacity .3s}
+.lb .player.buffering .pct{opacity:1}
 @keyframes tourne{to{transform:rotate(360deg)}}
 @media (pointer:coarse){.lb .arrow{display:none}}   /* au doigt : on balaie, plus de flèches */
 .btn.back.side{display:none}
@@ -457,14 +459,30 @@ let figs=[], dots=[], cur=0, opener=null, strip=null;
 let filmOn=false;
 const siteSon=on=>{if(window.parent!==window)window.parent.postMessage(on?'vintus-son-reprise':'vintus-son-pause','*');};
 // lecture : on attend que le navigateur estime pouvoir tout lire sans coupure (canplaythrough), avec un délai maximum
-const whenReady=(v,cb,max)=>{if(v.readyState>=4){cb();return;}let done=false;const go=()=>{if(done)return;done=true;v.removeEventListener('canplaythrough',go);cb();};v.addEventListener('canplaythrough',go);setTimeout(go,max);};
-const playFilm=(p,v)=>{siteSon(false);filmOn=true;v.preload='auto';try{v.currentTime=0;}catch(_){}v.muted=false;p.classList.add('playing','buffering');
-  whenReady(v,()=>{if(!p.classList.contains('playing'))return;
-    v.play().catch(err=>{if(err&&err.name==='AbortError'){setTimeout(()=>{if(p.classList.contains('playing')&&v.paused)v.play().catch(()=>stopFilm(p,v));},300);return;}stopFilm(p,v);});},12000);};
-const stopFilm=(p,v)=>{delete p.dataset.hold;v.pause();p.classList.remove('playing','buffering');if(filmOn){filmOn=false;siteSon(true);}setTimeout(()=>{if(!p.classList.contains('playing'))v.currentTime=0;},900);};
+// Les films sont téléchargés en entier avant la lecture (aucune coupure, même sur une connexion lente).
+// Le téléchargement démarre dès qu'on arrive sur la diapositive ; le pourcentage s'affiche sous l'anneau.
+const FILMS={};
+const fetchFilm=(v)=>fetchUrl(v.dataset.src);
+const fetchUrl=url=>{if(FILMS[url])return FILMS[url];
+  const f={pct:0,done:false,blob:null,cbs:[]};FILMS[url]=f;
+  const fin=b=>{f.done=true;f.blob=b;f.cbs.splice(0).forEach(cb=>cb());};
+  fetch(url).then(async r=>{if(!r.ok||!r.body)throw 0;const tot=+r.headers.get('content-length')||0,rd=r.body.getReader(),parts=[];let got=0;
+    for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(tot){f.pct=Math.min(99,Math.round(got*100/tot));f.cbs.forEach(cb=>cb(true));}}
+    fin(URL.createObjectURL(new Blob(parts,{type:'video/mp4'})));}).catch(()=>fin(null));   // en cas d'échec : lecture directe classique
+  return f;};
+const playFilm=(p,v)=>{siteSon(false);filmOn=true;v.muted=false;p.classList.add('playing','buffering');
+  const pc=p.querySelector('.pct'),f=fetchFilm(v);
+  const go=()=>{if(!p.classList.contains('playing'))return;pc.textContent='';
+    if(f.blob&&v.src!==f.blob)v.src=f.blob;else if(!f.blob&&!v.getAttribute('src'))v.src=v.dataset.src;
+    try{v.currentTime=0;}catch(_){}
+    v.play().then(()=>p.classList.remove('buffering')).catch(()=>stopFilm(p,v));};
+  if(f.done){go();return;}
+  const maj=()=>{pc.textContent='Chargement '+f.pct+' %';};maj();
+  f.cbs.push(prog=>{if(prog)maj();else go();});};
+const stopFilm=(p,v)=>{v.pause();p.classList.remove('playing','buffering');if(filmOn){filmOn=false;siteSon(true);}setTimeout(()=>{if(!p.classList.contains('playing'))v.currentTime=0;},900);};
 const stopFilms=()=>track.querySelectorAll('.player').forEach(p=>stopFilm(p,p.querySelector('video')));
 const place=(dx,anim)=>{if(!strip)return;strip.classList.toggle('drag',!anim);strip.style.transform='translateX(calc('+(-cur*100)+'% + '+(dx||0)+'px))';};
-const show=i=>{stopFilms();cur=(i+figs.length)%figs.length;place(0,true);{const pv=figs[cur]&&figs[cur].querySelector('.player video');if(pv&&pv.preload!=='auto'){pv.preload='auto';try{pv.load();}catch(_){}}}figs.forEach((f,k)=>{f.classList.toggle('on',k===cur);const v=f.querySelector('video');if(v&&!v.closest('.player')){if(k===cur){v.play().catch(()=>{});}else{v.pause();}}});dots.forEach((d,k)=>d.classList.toggle('on',k===cur));};
+const show=i=>{stopFilms();cur=(i+figs.length)%figs.length;place(0,true);{const pv=figs[cur]&&figs[cur].querySelector('.player video');if(pv)fetchFilm(pv);}figs.forEach((f,k)=>{f.classList.toggle('on',k===cur);const v=f.querySelector('video');if(v&&!v.closest('.player')){if(k===cur){v.play().catch(()=>{});}else{v.pause();}}});dots.forEach((d,k)=>d.classList.toggle('on',k===cur));};
 const build=g=>{
   track.innerHTML='';dotsBox.innerHTML='';strip=document.createElement('div');strip.className='strip';track.appendChild(strip);
   const G=GALERIES[g], list=Array.isArray(G)?G:(matchMedia(MOBP).matches?G.m:G.d);
@@ -475,16 +493,16 @@ const build=g=>{
       const p=document.createElement('div');p.className='player';
       const r=(mob&&it.rm)?it.rm:(it.ratio||'16/9');p.style.aspectRatio=r;p.style.width='min(100vw, calc(100dvh * '+r+'))';
       const im=document.createElement('img');im.src=(mob&&it.pm)?it.pm:it.poster;im.alt=it.alt;
-      const v=document.createElement('video');v.src=(mob&&it.vm)?it.vm:it.video;v.preload='metadata';v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-label',it.alt);
+      const v=document.createElement('video');v.dataset.src=(mob&&it.vm)?it.vm:it.video;v.preload='auto';v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-label',it.alt);
       const b=document.createElement('button');b.type='button';b.className='play';b.setAttribute('aria-label','Lancer la vidéo');
       b.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
       b.addEventListener('click',()=>playFilm(p,v));
       v.addEventListener('ended',()=>stopFilm(p,v));
-      v.addEventListener('waiting',()=>{if(!p.classList.contains('playing')||p.dataset.hold)return;p.classList.add('buffering');p.dataset.hold='1';v.pause();
-        whenReady(v,()=>{delete p.dataset.hold;if(p.classList.contains('playing'))v.play().catch(()=>{});},8000);});
+      v.addEventListener('waiting',()=>{if(p.classList.contains('playing'))p.classList.add('buffering');});
       ['playing','timeupdate'].forEach(ev=>v.addEventListener(ev,()=>{if(!v.paused)p.classList.remove('buffering');}));
       const w=document.createElement('span');w.className='wait';w.setAttribute('aria-hidden','true');
-      p.append(im,v,w,b);
+      const pc=document.createElement('span');pc.className='pct';pc.setAttribute('aria-live','polite');
+      p.append(im,v,w,pc,b);
       const c=document.createElement('figcaption');c.textContent=it.cap;f.append(p,c);strip.appendChild(f);
       const d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Vidéo '+(k+1));d.addEventListener('click',()=>show(k));dotsBox.appendChild(d);
       return;
@@ -528,6 +546,14 @@ const endSwipe=e=>{if(!sw||e.pointerId!==sw.id)return;const dx=e.clientX-sw.x,t=
   if(e.type==='pointerup'&&!t.closest('.play')&&t.closest('img,video,picture')){swiped=Date.now();closeLb();}};
 track.addEventListener('pointerup',endSwipe);track.addEventListener('pointercancel',endSwipe);
 track.addEventListener('dragstart',e=>e.preventDefault());
+
+// Préchargement : dès que l'image de couverture est chargée, le film des guerriers se télécharge en arrière-plan
+// (version paysage ou verticale selon l'écran), pour être prêt quand le visiteur arrivera au diaporama.
+(()=>{const cov=document.querySelector('.pres .pic img');
+  const go=()=>setTimeout(()=>{const mob=matchMedia(MOBP).matches;
+    for(const k in GALERIES){const G=GALERIES[k],L=Array.isArray(G)?G:(mob?G.m:G.d);
+      for(const it of L){if(it.play&&/face-a-face/.test(it.video)){fetchUrl((mob&&it.vm)?it.vm:it.video);return;}}}},800);
+  if(!cov||cov.complete)go();else{cov.addEventListener('load',go,{once:true});cov.addEventListener('error',go,{once:true});}})();
 // Bouton Retour : ferme la fenêtre du site Vintus, ou revient en arrière si la page est ouverte seule
 const HOME='https://vintus.org/';
 document.querySelectorAll('a[data-back]').forEach(a=>{

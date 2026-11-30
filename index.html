@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<!-- spectacles-vintus V43 GitHub — page Spectacles (charte néo-victorienne électrique + carte de présentation Vintus) -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectacles de rue – VINTUS Légendarium</title>
+<meta name="theme-color" content="#211C19">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Déambulations, spectacles de rue, location de géants et créations sur mesure : les propositions de la Manufacture VINTUS Légendarium.">
+<link rel="icon" href="icons/engrenage-ampoule.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Special+Elite&family=Fira+Sans:ital,wght@0,400;0,600;1,600&family=Expletus+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  : chaleureux, théâtral, concret — une affiche de manufacture qui donne envie de réserver.
+   IDEA   : chaque partie s'ouvre comme la carte de présentation Vintus (image arrondie, nom laiton, sous-titre cyan, filet cuivre).
+   PICTURE: la cité steampunk en carte d'ouverture ; la manufacture et son automate pour le sur-mesure.
+   COLOUR+TYPE : charte Vintus (ébène, acajou, cuivre, laiton, ivoire, vert-de-gris ; cyan = navigation et touches électriques).
+                 Cinzel Decorative / Cormorant Garamond / Lora / Special Elite ; cartes en Segoe UI (Fira Sans en secours).
+   LAYOUT : bandes pleine largeur, contenu ≤ 1180px, empilement sous 760px, menu à trois barres sur mobile. */
+:root{
+  --ebene:#211C19; --acajou:#493329; --cuivre:#96613D; --laiton:#B99A62; --ivoire:#E5D7B9; --vdg:#64776A; --bordeaux:#642F30;
+  --cyan:#36D9E8; --plasma:#58A9FF; --ambre:#E9A23B;
+  --bg:var(--ebene); --bg2:#2a221d; --panel:#30251f; --ink:var(--ivoire); --mute:#c9b99a;
+  --sans:"Segoe UI","Fira Sans",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Lora,Georgia,serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(55% 45% at 82% 8%,rgba(233,162,59,.10),transparent 70%),radial-gradient(45% 40% at 8% 92%,rgba(54,217,232,.05),transparent 70%)}
+main,header,footer{position:relative;z-index:1}
+a{color:var(--cyan)}
+h1,h2{font-family:"Cinzel Decorative",Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0 0 .5em;color:var(--laiton)}
+h2{font-size:clamp(28px,4vw,42px)}
+h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:24px;line-height:1.15;margin:0 0 .4em;color:var(--ivoire)}
+p{margin:0 0 1em;max-width:68ch}
+.note{font-family:"Special Elite",monospace;font-size:14px;color:var(--cuivre)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.band.alt{background:var(--bg2)}
+.center{text-align:center}.center p{margin-left:auto;margin-right:auto}
+
+/* ---------- Piste de circuit ---------- */
+.circuit{position:relative;height:18px;margin:0 max(5vw,16px);overflow:hidden;background:radial-gradient(circle,var(--laiton) 0 3px,transparent 3.5px) 40px 50%/160px 18px repeat-x}
+.circuit::before{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:linear-gradient(90deg,transparent,var(--cuivre) 8%,var(--laiton) 50%,var(--cuivre) 92%,transparent)}
+.circuit::after{content:"";position:absolute;top:7px;left:-80px;width:80px;height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:0 0 10px var(--cyan);animation:run 7s linear infinite}
+@keyframes run{to{left:100%}}
+
+/* ---------- Navigation ---------- */
+.nav{position:sticky;top:0;z-index:20;background:rgba(33,28,25,.93);backdrop-filter:blur(6px);border-bottom:1px solid rgba(185,154,98,.35)}
+.nav .wrap{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;padding:8px max(5vw,16px)}
+.logo{font-family:"Expletus Sans",sans-serif;font-weight:700;color:var(--laiton);text-decoration:none;font-size:20px;margin-right:auto;line-height:1.1}
+.logo b{font-size:1.25em}.logo span{font-family:"Cinzel Decorative",serif;font-size:.68em;font-weight:400}
+.nav a.l{color:var(--cyan);text-decoration:none;font:600 18px "Cormorant Garamond",serif;padding:10px 4px;min-height:44px;display:inline-flex;align-items:center}
+.nav a.l:hover,.nav a.l:focus-visible{text-shadow:0 0 8px rgba(54,217,232,.7);outline:none}
+.burger{display:none;margin-left:auto;width:48px;height:48px;border:1px solid rgba(54,217,232,.45);border-radius:6px;background:rgba(54,217,232,.06);cursor:pointer;position:relative;padding:0}
+.burger span{position:absolute;left:12px;right:12px;height:2px;background:var(--cyan);border-radius:2px;box-shadow:0 0 6px rgba(54,217,232,.6);transition:transform .3s,opacity .2s,top .3s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:23px}.burger span:nth-child(3){top:30px}
+.burger[aria-expanded=true] span:nth-child(1){top:23px;transform:rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){top:23px;transform:rotate(-45deg)}
+.mmenu{display:none;position:absolute;left:0;right:0;top:100%;background:rgba(26,21,18,.98);border-bottom:1px solid rgba(54,217,232,.35);box-shadow:0 18px 30px rgba(0,0,0,.6);padding:6px max(5vw,16px) 14px}
+.mmenu.open{display:block}
+.mmenu a{display:flex;align-items:center;min-height:48px;color:var(--cyan);text-decoration:none;font:600 20px "Cormorant Garamond",serif;border-bottom:1px solid rgba(185,154,98,.18)}
+.mmenu a:last-child{border-bottom:0}.mmenu a.sep{margin-top:8px;border-top:1px solid rgba(185,154,98,.35)}
+
+/* ---------- Bouton interrupteur ---------- */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:11px 20px 11px 16px;border:1px solid rgba(54,217,232,.7);border-radius:6px;background:linear-gradient(180deg,#5a4233,#3a2b22);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 14px rgba(0,0,0,.45);color:var(--cyan);text-decoration:none;font:600 19px "Cormorant Garamond",serif;transition:box-shadow .25s}
+.btn::before{content:"";width:10px;height:10px;border-radius:50%;background:#1d4d52;box-shadow:inset 0 0 2px #000;flex:none;transition:.25s}
+.btn:hover,.btn:focus-visible{outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px var(--cyan),0 0 18px rgba(54,217,232,.25)}
+.btn:hover::before,.btn:focus-visible::before{background:var(--cyan);box-shadow:0 0 8px var(--cyan),0 0 16px var(--cyan);animation:diode 1.2s ease-in-out infinite}
+@keyframes diode{50%{opacity:.45}}
+
+/* ---------- Carte de présentation (modèle Vintus) ---------- */
+.pres{position:relative;height:clamp(460px,calc(100vh - 62px),1000px);overflow:hidden;display:grid;align-items:end;isolation:isolate;text-align:center}
+.pres .pic{position:absolute;inset:0;z-index:-2}
+.pres .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:zoom 24s ease-out forwards}
+.pres::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(33,28,25,.30) 0%,rgba(33,28,25,0) 30%,rgba(33,28,25,.55) 66%,var(--ebene) 100%)}
+@keyframes zoom{from{transform:scale(1.07)}to{transform:scale(1)}}
+.pres .txt{max-width:1000px;margin:0 auto;padding:0 max(5vw,16px) clamp(30px,6vh,64px)}
+.pres .rule{max-width:760px;margin:0 auto}
+.pres p,.pres h1{max-width:none;margin-left:auto;margin-right:auto}
+.pres h1{font:600 clamp(30px,4.4vw,56px)/1.15 var(--sans);color:var(--laiton);text-shadow:0 2px 12px #000;text-transform:uppercase;margin-top:clamp(14px,2vw,22px);margin-bottom:8px}
+.pres .tag{font:600 clamp(16px,1.9vw,22px)/1.3 var(--sans);color:var(--cyan);text-transform:uppercase;margin-bottom:clamp(14px,2vw,22px);text-shadow:0 0 12px rgba(54,217,232,.35)}
+.pres .rule{height:1px;background:var(--cuivre);opacity:.8}
+.pres .quote{font:italic 600 clamp(18px,2.2vw,24px)/1.4 var(--sans);color:var(--ivoire);text-shadow:0 2px 10px #000;margin-top:clamp(14px,2vw,22px);margin-bottom:8px}
+.pres .small{font:400 12.5px/1.4 var(--sans);color:#b9a585;text-transform:uppercase;margin-bottom:6px}
+
+/* ---------- Propositions ---------- */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.card{position:relative;background:linear-gradient(180deg,#3a2c24,var(--panel));border:1px solid rgba(185,154,98,.4);border-radius:12px;padding:22px 22px 24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 26px rgba(0,0,0,.35);}
+.card::after{content:"";position:absolute;top:14px;right:14px;width:8px;height:8px;border-radius:50%;background:var(--vdg);box-shadow:0 0 0 2px #1a1411}
+.card .ico{width:88px;height:88px;display:block;margin:-6px 0 8px -6px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));transition:transform .3s}
+.card p{font-size:16px;color:var(--mute);margin:0}
+
+/* ---------- Géants ---------- */
+.giants{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:28px}
+.giant{background:#1e1916;border:1px solid rgba(185,154,98,.28);border-radius:16px;padding:14px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.giant .ph{border-radius:12px;aspect-ratio:3/4;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#3a2c24,#1a1411 75%);border:1px dashed rgba(185,154,98,.35);color:#8f7d61;font:14px "Special Elite",monospace;padding:16px}
+.giant .name{font:600 20px/1.2 var(--sans);color:var(--laiton);text-transform:uppercase;margin:14px auto 4px;max-width:none}
+.giant .sub{font:600 14px/1.3 var(--sans);color:var(--cyan);text-transform:uppercase;margin:0 auto 12px;max-width:none}
+.giant .rule{height:1px;background:var(--cuivre);opacity:.7;margin-bottom:12px}
+.nixie{display:inline-flex;gap:3px;padding:5px;background:#120e0c;border:1px solid var(--laiton);border-radius:6px;box-shadow:0 6px 14px rgba(0,0,0,.5);vertical-align:middle}
+.nixie span{display:grid;place-items:center;width:22px;height:34px;border-radius:8px 8px 4px 4px;background:radial-gradient(ellipse at 50% 40%,rgba(233,162,59,.18),rgba(20,14,10,.95) 70%);border:1px solid rgba(229,215,185,.18);font:600 24px/1 "Cormorant Garamond",serif;color:#ffb648;text-shadow:0 0 4px #ff9a2a,0 0 10px #e9a23b}
+.nixie span.dot{width:8px;border:0;background:none}
+.giant.wip .ph.ph-photo{border:2px solid rgba(54,217,232,.75);background:#0d0b0a;box-shadow:0 0 14px rgba(54,217,232,.25)}
+.giant .btn{white-space:nowrap;font-size:17px;padding:9px 14px 9px 12px;gap:8px}
+.giant .ph-zoom img{object-position:50% 6%;transform:scale(1.35);transform-origin:50% 12%}
+.giant .ph-zoom:hover img,.giant .ph-zoom:focus-visible img{transform:scale(1.42)}
+.giant.wip .ph{border-style:solid;border-color:rgba(233,162,59,.45);background:radial-gradient(ellipse at 50% 40%,rgba(233,162,59,.14),#1a1411 72%)}
+.giant .nixie + .unit + .status{display:flex;justify-content:center;margin-top:10px;font-size:13px}
+.status{display:inline-flex;align-items:center;gap:8px;font:14px "Special Elite",monospace;color:var(--ambre)}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ambre);box-shadow:0 0 8px var(--ambre);animation:diode 1.6s ease-in-out infinite}
+.h-ico{width:62px;height:62px;vertical-align:middle;margin:-8px 12px 0 0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.ph-ico{width:84px;height:84px;display:block;margin:0 auto 10px;opacity:.9;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.s-ico{width:56px;height:56px;vertical-align:middle;margin-left:8px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.unit{font:15px "Special Elite",monospace;color:var(--mute);margin-left:8px;vertical-align:middle}
+
+/* ---------- Manufacture ---------- */
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,60px);align-items:center}
+.fade img{display:block;width:100%;height:auto;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+figure{margin:0}
+figcaption{font:14px "Special Elite",monospace;color:var(--mute);margin-top:10px;text-align:center}
+ul.list{padding:0;margin:0 0 1em;list-style:none}
+ul.list li{padding:6px 0 6px 26px;position:relative}
+ul.list li::before{content:"";position:absolute;left:4px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--ambre);box-shadow:0 0 8px var(--ambre)}
+
+/* ---------- Déroulé ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:28px;counter-reset:s}
+.step{border-top:1px solid var(--laiton);padding-top:16px}
+.step .n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f1d79a,#8a6a2e 70%);color:#24180b;font:700 18px "Cormorant Garamond",serif;margin-bottom:10px;box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.step p{font-size:16px;color:var(--mute)}
+.ref{margin-top:28px;padding:16px 20px;border-left:3px solid var(--ambre);background:rgba(233,162,59,.06);border-radius:0 8px 8px 0;font-size:16px}
+
+/* ---------- Contact ---------- */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;background:linear-gradient(120deg,var(--acajou),#2a1f19);border:1px solid rgba(185,154,98,.45);border-radius:16px;padding:clamp(24px,4vw,48px)}
+.contact h2 img{width:60px;height:60px;vertical-align:middle;margin:-8px 12px 0 0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.coords{font:15px/1.9 "Special Elite",monospace;color:var(--ivoire)}
+.coords span{white-space:nowrap}
+
+footer{padding:34px max(5vw,16px);text-align:center;color:var(--mute);font-size:14px}
+footer .logo{margin:0;display:inline-block}
+
+@media(max-width:960px){.cards,.giants{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .two,.contact{grid-template-columns:minmax(0,1fr)}
+  .nav a.l{display:none}.burger{display:block}
+}
+@media(max-width:520px){.cards,.giants,.steps{grid-template-columns:minmax(0,1fr)}body{font-size:16.5px}}
+@media(min-width:761px){.mmenu.open{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.circuit::after,.btn:hover::before,.pres .pic img,.status::before{animation:none}.card,.card .ico{transition:none}}
+
+/* ---------- Pas d'ascenseur (consigne) ---------- */
+html,body,*{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none;width:0;height:0}
+/* ---------- Message clic droit ---------- */
+.nocopy{position:fixed;z-index:100;max-width:300px;padding:12px 16px 12px 14px;background:rgba(30,25,22,.97);border:1px solid var(--laiton);border-left:3px solid var(--ambre);border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.6);font:15px/1.45 Lora,Georgia,serif;color:var(--ivoire);pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+.nocopy.on{opacity:1;transform:none}
+.nocopy b{display:block;font:15px "Special Elite",monospace;color:var(--ambre);margin-bottom:2px}
+
+/* ---------- Bouton Retour (toujours visible) ---------- */
+.btn.back{margin-left:auto;white-space:nowrap}
+.btn.back + .burger{margin-left:10px}
+.backband{text-align:center;padding:10px max(5vw,16px) 46px}
+@media(max-width:760px){.nav .btn.back{display:inline-flex}.nav .wrap{flex-wrap:nowrap}.logo{margin-right:8px;white-space:nowrap;font-size:18px}}
+@media(max-width:520px){.btn.back .long{display:none}}
+.btn.small{min-height:40px;padding:6px 14px 6px 12px;font-size:17px}
+
+/* ---------- Carte Bumbee + diaporama ---------- */
+.giant .ph-photo{padding:0;overflow:hidden;position:relative;cursor:pointer;border:2px solid rgba(54,217,232,.75);box-shadow:0 0 14px rgba(54,217,232,.25);width:100%;background:#1a1411}
+.giant .ph-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.giant .ph-photo:hover img,.giant .ph-photo:focus-visible img{transform:scale(1.05)}
+.giant .ph-photo:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.giant .ph-photo .see{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:6px 14px;border:1px solid var(--cyan);border-radius:20px;background:rgba(20,16,13,.75);color:var(--cyan);font:600 17px "Cormorant Garamond",serif;white-space:nowrap;text-shadow:0 0 8px rgba(54,217,232,.6)}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(14,11,9,.96);display:none;align-items:center;justify-content:center}
+.lb.open{display:flex;animation:lbin .3s ease-out}
+@keyframes lbin{from{opacity:0}to{opacity:1}}
+.lb .track{position:relative;width:min(92vw,1500px);height:min(80vh,900px)}
+.lb figure{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .45s;pointer-events:none}
+.lb figure.on{opacity:1;pointer-events:auto}
+.lb picture,.lb img{display:block;max-width:100%;max-height:calc(100% - 40px);margin:0 auto}
+.lb video{display:block;max-width:100%;max-height:calc(100% - 40px);margin:0 auto;border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.6);background:#fff}
+.lb .player{position:relative;width:100%;max-width:calc((min(80vh,900px) - 40px)*16/9);aspect-ratio:16/9;border-radius:6px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.6);background:#000}
+.lb .player img,.lb .player video{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;margin:0;border-radius:0;box-shadow:none;background:#000;transition:opacity .8s}
+.lb .player video{opacity:0}
+.lb .player.playing video{opacity:1}.lb .player.playing img,.lb .player.playing .play{opacity:0;pointer-events:none}
+.lb .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(20,16,13,.55);border:2px solid var(--cyan);color:var(--cyan);box-shadow:0 0 22px rgba(54,217,232,.45),inset 0 0 18px rgba(54,217,232,.2);transition:transform .3s,background .3s,opacity .6s}
+.lb .play svg{width:38px;height:38px;margin-left:6px;filter:drop-shadow(0 0 8px rgba(54,217,232,.9))}
+.lb .play:hover,.lb .play:focus-visible{transform:translate(-50%,-50%) scale(1.08);background:rgba(54,217,232,.15);outline:none}
+@media (max-width:760px){.lb .play{width:70px;height:70px}.lb .play svg{width:28px;height:28px}}
+.lb img{object-fit:contain;border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.lb figcaption{margin-top:12px;font:15px "Special Elite",monospace;color:var(--mute);text-align:center}
+.lb .arrow,.lb .close{position:absolute;display:grid;place-items:center;background:rgba(20,16,13,.6);border:1px solid rgba(54,217,232,.55);color:var(--cyan);cursor:pointer;border-radius:50%;box-shadow:0 0 14px rgba(54,217,232,.25)}
+.lb .arrow{top:50%;transform:translateY(-50%);width:56px;height:56px}
+.lb .arrow svg{width:26px;height:26px;filter:drop-shadow(0 0 6px rgba(54,217,232,.8))}
+.lb .prev{left:max(1.5vw,8px)}.lb .next{right:max(1.5vw,8px)}
+.lb .close{top:14px;right:14px;width:48px;height:48px}
+.lb .close svg{width:22px;height:22px;filter:drop-shadow(0 0 6px rgba(54,217,232,.8))}
+.lb .arrow:hover,.lb .close:hover,.lb .arrow:focus-visible,.lb .close:focus-visible{background:rgba(54,217,232,.15);outline:none}
+.lb .dots{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:10px}
+.lb .dots button{width:12px;height:12px;border-radius:50%;border:1px solid var(--cyan);background:transparent;padding:0;cursor:pointer}
+.lb .dots button.on{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+@media(max-width:760px){.lb .track{width:96vw;height:76vh}.lb .arrow{width:46px;height:46px}}
+@media(prefers-reduced-motion:reduce){.lb figure{transition:none}.lb.open{animation:none}.giant .ph-photo img{transition:none}}
+
+/* ---------- Diaporama plein écran : une bande d'images qui glisse sous le doigt ou la souris (plus de fondu), clic sur l'image = sortie ---------- */
+.lb{background:#0b0908}
+.lb.open{animation:none}
+.lb .track{width:100vw;height:100vh;height:100dvh;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.lb .track.drag{cursor:grabbing}
+.lb .strip{display:flex;height:100%;will-change:transform;transition:transform .38s cubic-bezier(.22,.7,.2,1)}
+.lb .strip.drag{transition:none}
+.lb figure{position:relative;inset:auto;flex:0 0 100%;width:100%;height:100%;opacity:1;pointer-events:auto;transition:none;display:flex;align-items:center;justify-content:center}
+.lb picture{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.lb picture img,.lb figure>video{max-width:100%;max-height:100%;width:auto;height:auto;margin:0;border-radius:0;box-shadow:none;-webkit-user-drag:none}
+.lb figure>video{background:#000}
+.lb .player{max-width:none;max-height:100%;border-radius:0;box-shadow:none}
+.lb figcaption{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);margin:0;padding:5px 14px;max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(11,9,8,.78);border:1px solid rgba(185,154,98,.35);border-radius:16px;color:var(--ivoire);font-size:14px;pointer-events:none}
+.lb .player.playing + figcaption{opacity:0;transition:opacity .6s}
+.lb .dots{bottom:14px;z-index:2}
+.lb .arrow,.lb .close{z-index:3}
+.lb .player .wait{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:3px solid rgba(54,217,232,.2);border-top-color:var(--cyan);box-shadow:0 0 14px rgba(54,217,232,.35);opacity:0;pointer-events:none;transition:opacity .3s;animation:tourne 1s linear infinite}
+.lb .player.buffering .wait{opacity:1}
+@keyframes tourne{to{transform:rotate(360deg)}}
+@media (pointer:coarse){.lb .arrow{display:none}}   /* au doigt : on balaie, plus de flèches */
+.btn.back.side{display:none}
+/* ---------- Téléphone à l'horizontale : contenu resserré au centre, bandes de fond sur les côtés ----------
+   --z = part de la largeur gardée (0.6667 = 2/3) : tout le contenu est réduit d'autant, la mise en page reste celle de l'ordinateur. */
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+  :root{--z:.6667}
+  html{background:var(--ebene)}
+  body{width:calc(100vw * var(--z));margin:0 auto}
+  body>header,body>main,body>footer{zoom:var(--z)}
+  body .nav .btn.back{display:none}
+  .btn.back.side{display:inline-flex;position:fixed;z-index:25;top:10px;left:calc(50vw + 50vw * var(--z) + 10px);margin:0;min-height:38px;padding:5px 12px 5px 10px;gap:8px;font-size:16px}
+  .pres{height:calc(100vh / var(--z) - 62px)}
+  .pres{-webkit-mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent)}
+}
+
+/* ---------- Bouton Retour rectangulaire : en haut et en bas ---------- */
+.backband{text-align:center;padding:10px max(5vw,16px) 46px}
+@media(max-width:760px){
+  .nav .btn.back{display:inline-flex;position:absolute;top:calc(100% + 8px);right:max(5vw,16px);z-index:21;box-shadow:0 6px 16px rgba(0,0,0,.6)}
+  .nav .btn.back .long{display:none}
+  .nav .btn.back + .burger{margin-left:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <span class="logo"><b>V</b>INTU<b>S</b> <span>Légendarium</span></span>
+    <a class="l" href="#propositions">Nos propositions</a>
+    <a class="l" href="#geants">Nos géants</a>
+    <a class="l" href="#sur-mesure">Sur mesure</a>
+    <a class="l" href="#contact">Contact</a>
+    <a class="btn small back" data-back="1" href="https://vintus.org/">← Retour<span class="long"> à la visite du site</span></a>
+    <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mmenu"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="mmenu" id="mmenu" aria-label="Menu">
+    <a href="#propositions">Nos propositions</a>
+    <a href="#geants">Nos géants</a>
+    <a href="#sur-mesure">Créations sur mesure</a>
+    <a href="#deroule">Comment ça se passe</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+<!-- Retour dans la bande de droite (téléphone à l'horizontale) -->
+<a class="btn small back side" data-back="1" href="https://vintus.org/">← Retour</a>
+
+
+<main>
+<!-- ================= CARTE D'OUVERTURE ================= -->
+<section>
+  <div class="pres">
+    <div class="pic"><img src="images/ville4-fondu.webp" decoding="async" alt="Cité steampunk au crépuscule : tours de laiton coiffées de bobines électriques, dirigeable, passerelles, canal et réverbères allumés" fetchpriority="high"></div>
+    <div class="txt">
+    <h1>Spectacles de rue</h1>
+    <p class="tag">Le merveilleux descend dans la rue</p>
+    <div class="rule"></div>
+    <p class="quote">« Offrez à votre événement un géant. »</p>
+    <p class="small">Déambulations · spectacles · location de géants · créations sur mesure</p>
+    </div>
+  </div>
+</section>
+
+<div class="circuit" aria-hidden="true"></div>
+
+<!-- ================= PROPOSITIONS ================= -->
+<section class="band alt" id="propositions">
+  <div class="wrap">
+    <p class="note">Mairies, festivals, associations, entreprises, particuliers</p>
+    <h2><img class="h-ico" src="icons/ampoule.webp" alt="" width="200" height="200">Nos propositions</h2>
+    <p>Des géants qui marchent parmi le public, des histoires qui se racontent en grand, et une manufacture qui s'adapte à votre lieu, à votre public et à votre thème.</p>
+    <div class="cards">
+      <article class="card"><img class="ico" src="icons/carte.webp" alt="" width="200" height="200"><h3>Déambulations</h3><p>Nos géants arpentent rues, places et allées, au plus près des spectateurs, pour une rencontre en mouvement.</p></article>
+      <article class="card"><img class="ico" src="icons/masques2.webp" alt="" width="200" height="200"><h3>Spectacles</h3><p>Des formes scéniques où les géants prennent vie dans une histoire, entre merveilleux et rétrofuturisme.</p></article>
+      <article class="card"><img class="ico" src="icons/engrenages.webp" alt="" width="200" height="200"><h3>Location de géants</h3><p>Nos géants sont loués avec leurs deux marionnettistes et transportés par la manufacture jusqu'à vous.</p></article>
+      <article class="card"><img class="ico" src="icons/arbre-cloche.webp" alt="" width="200" height="200"><h3>Créations sur mesure</h3><p>Un géant imaginé pour votre événement, sur le thème de votre choix, de l'esquisse à la première sortie.</p></article>
+      <article class="card"><img class="ico" src="icons/enveloppe.webp" alt="" width="200" height="200"><h3>Événements privés</h3><p>Anniversaires, mariages, fêtes d'école ou d'entreprise : un géant pour marquer les esprits.</p></article>
+      <article class="card"><img class="ico" src="icons/fioles.webp" alt="" width="200" height="200"><h3>Collaborations</h3><p>Nous aimons croiser nos géants avec d'autres compagnies artistiques pour inventer des formes nouvelles.</p></article>
+    </div>
+  </div>
+</section>
+
+<div class="circuit" aria-hidden="true"></div>
+
+<!-- ================= GÉANTS ================= -->
+<section class="band" id="geants">
+  <div class="wrap">
+    <h2><img class="h-ico" src="icons/tete-automate.webp" alt="" width="200" height="200">Nos géants</h2>
+    <p>Chaque géant est porté et animé par des marionnettistes. Leur taille s'affiche ici comme sur un instrument de la manufacture.</p>
+    <div class="giants">
+      <article class="giant">
+        <button class="ph ph-photo" type="button" data-gallery="bumbee" aria-label="Voir Bumbee en croquis et en photo">
+          <img src="images/bumbee-tete.webp" alt="La tête de Bumbee, robot géant jaune aux yeux bleus" width="480" height="640" loading="lazy">
+          <span class="see">Découvrir ›</span>
+        </button>
+        <p class="name">Bumbee</p><p class="sub">Le transformer</p><div class="rule"></div>
+        <span class="nixie" aria-label="2,70 mètres"><span>2</span><span class="dot">,</span><span>7</span><span>0</span></span><span class="unit">mètres</span>
+      </article>
+      <article class="giant wip">
+        <button class="ph ph-photo" type="button" data-gallery="guerrier1" aria-label="Voir les dessins du guerrier">
+          <img src="images/guerrier1-portrait-v2.webp" alt="Portrait du guerrier géant en armure de bronze et casque, en cours de fabrication" width="480" height="640" loading="lazy">
+          <span class="see">Découvrir ›</span>
+        </button>
+        <p class="name">Guerrier</p><p class="sub">Bientôt dans la rue</p><div class="rule"></div>
+        <span class="nixie" aria-label="4,20 mètres"><span>4</span><span class="dot">,</span><span>2</span><span>0</span></span><span class="unit">mètres</span>
+        <span class="status">En fabrication à la manufacture</span>
+      </article>
+      <article class="giant wip">
+        <button class="ph ph-photo" type="button" data-gallery="guerrier2" aria-label="Voir les dessins du guerrier">
+          <img src="images/guerrier2-portrait.webp" alt="Portrait du guerrier géant vêtu de fourrures, avec une massue, en cours de fabrication" width="480" height="640" loading="lazy">
+          <span class="see">Découvrir ›</span>
+        </button>
+        <p class="name">Guerrier</p><p class="sub">Bientôt dans la rue</p><div class="rule"></div>
+        <span class="nixie" aria-label="4,20 mètres"><span>4</span><span class="dot">,</span><span>2</span><span>0</span></span><span class="unit">mètres</span>
+        <span class="status">En fabrication à la manufacture</span>
+      </article>
+      <article class="giant">
+        <div class="ph"><span><img class="ph-ico" src="icons/libellule.webp" alt="" width="200" height="200">Votre géant ?</span></div>
+        <p class="name">Sur commande</p><p class="sub">Thème au choix</p><div class="rule"></div>
+        <a class="btn" href="#sur-mesure">Imaginer le vôtre</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="circuit" aria-hidden="true"></div>
+
+<!-- ================= SUR MESURE ================= -->
+<section class="band alt" id="sur-mesure">
+  <div class="wrap two">
+    <div>
+      <p class="note">Au cœur de la manufacture</p>
+      <h2><img class="h-ico" src="icons/usine.webp" alt="" width="200" height="200">Créations sur mesure</h2>
+      <p>Un personnage de légende, une mascotte, une créature de votre territoire : nous concevons et fabriquons des géants sur commande, sur le thème de votre choix.</p>
+      <ul class="list">
+        <li>Un géant pensé pour votre histoire et votre public</li>
+        <li>Fabrication artisanale, mécanique visible et matières nobles</li>
+        <li>Animation par nos marionnettistes le jour de l'événement</li>
+      </ul>
+      <a class="btn" href="#contact">Parlons de votre projet</a>
+    </div>
+    <figure class="fade">
+      <img src="images/atelier.webp" alt="Dans la manufacture éclairée d'ampoules, un jeune artisan ajuste un grand automate en laiton sous une gerbe d'étincelles" loading="lazy">
+      <figcaption>De la manufacture à la rue</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="circuit" aria-hidden="true"></div>
+
+<!-- ================= DÉROULÉ ================= -->
+<section class="band" id="deroule">
+  <div class="wrap">
+    <h2><img class="h-ico" src="icons/cle.webp" alt="" width="200" height="200">Comment ça se passe</h2>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><img class="s-ico" src="icons/ecran.webp" alt="" width="200" height="200"><h3>Le premier contact</h3><p>Vous nous parlez de votre événement : date, lieu, public, envies.</p></div>
+      <div class="step"><span class="n">2</span><img class="s-ico" src="icons/dirigeable2.webp" alt="" width="200" height="200"><h3>Le devis</h3><p>Nous nous déplaçons pour découvrir les lieux et établir un devis adapté.</p></div>
+      <div class="step"><span class="n">3</span><img class="s-ico" src="icons/livres.webp" alt="" width="200" height="200"><h3>Le contrat</h3><p>Un contrat clair, avec assurance, fixe tous les détails de la prestation.</p></div>
+      <div class="step"><span class="n">4</span><img class="s-ico" src="icons/chapeau2.webp" alt="" width="200" height="200"><h3>Le jour J</h3><p>La manufacture transporte les géants ; deux marionnettistes leur donnent vie.</p></div>
+    </div>
+    <p class="ref"><img class="s-ico" src="icons/boussole2.webp" alt="" width="200" height="200"> Ancrée dans le Gard, dans la vallée du Vidourle, la manufacture se déplace partout en Europe. Nos géants ont notamment arpenté le festival <em>Festin de pierres</em> à Saint-Jean-de-Védas.</p>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="band" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2><img src="icons/hibou.webp" alt="" width="200" height="200">Convoquer la manufacture</h2>
+      <p>Une date, un lieu, une idée ? Écrivez-nous ou appelez-nous : nous vous répondons rapidement.</p>
+      <p class="coords"><span>cievintus@gmail.com</span><br><span>06 51 02 63 83</span><br>1, chemin de la Trivalle, 30170 Saint-Hippolyte-du-Fort</p>
+    </div>
+    <a class="btn" href="mailto:cievintus@gmail.com?subject=Demande%20de%20spectacle">Écrire à la manufacture</a>
+  </div>
+</section>
+<div class="backband"><a class="btn" data-back="1" href="https://vintus.org/">← Retourner à la visite du site</a></div>
+</main>
+
+<footer>
+  <span class="logo"><b>V</b>INTU<b>S</b> <span>Légendarium</span></span>
+  <p class="note" style="margin:8px auto 0">Des géants au service de votre légende · Saint-Hippolyte-du-Fort (Gard)</p>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galerie d'images" hidden="hidden">
+  <div class="track"></div>
+  <button class="arrow prev" type="button" aria-label="Image précédente"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="arrow next" type="button" aria-label="Image suivante"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="close" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+  <div class="dots"></div>
+</div>
+<div class="nocopy" id="nocopy" role="status" aria-live="polite"><b>Mécanisme verrouillé</b>Les images de la manufacture restent à l'atelier. Merci de votre compréhension !</div>
+<script>
+{
+// diaporamas des géants (dessin d'abord, puis le réel)
+const GALERIES={
+  bumbee:[
+    {d:'images/bumbee-carnet-16-9.webp',m:'images/bumbee-croquis-portrait.webp',alt:'Carnet de croquis préparatoires de Bumbee',cap:'Les croquis préparatoires'},
+    {d:'images/bumbee-ordi.webp',m:'images/bumbee-mobile.webp',alt:'Bumbee, robot géant jaune de 2,70 m, dans la manufacture',cap:'Bumbee dans la manufacture'},
+    {play:1,video:'https://biblio-eng.github.io/vintus-video/BUMBEE_Clip_2%20ordi%209s.mp4',vm:'https://biblio-eng.github.io/vintus-video/BUMBEE_Clip_2%20mobile%209s.mp4',poster:'images/bumbee-clip-affiche-ordi.webp',pm:'images/bumbee-clip-affiche-mobile.webp',ratio:'16/9',rm:'728/1080',alt:'Clip de présentation de Bumbee, robot géant de la manufacture VINTUS Légendarium',cap:'Votre animation avec Bumbee'}],
+  guerrier1:{
+    d:[
+      {src:'images/vintus-guerrier-ordi-1.webp',alt:'Plan de fabrication du guerrier au crayon : vue de face, profil, structure et étapes',cap:'Plan de fabrication, au crayon'},
+      {src:'images/vintus-guerrier-ordi-2.webp',alt:'Plan de fabrication du guerrier en rendu réaliste',cap:'Plan de fabrication, rendu'},
+      {video:'https://biblio-eng.github.io/vintus-video/face-a-face-guerriers-leger.mp4',alt:'Les deux guerriers géants face à face, sous le titre Deux géants, une légende',cap:'Deux géants, une légende',poster:'images/face-a-face-affiche.webp',pm:'images/face-a-face-affiche-mobile.webp',vm:'https://biblio-eng.github.io/vintus-video/face-a-face-guerriers-mobile.mp4',rm:'9/16',play:1}],
+    m:[
+      {src:'images/vintus-guerrier-mobile-2.webp',alt:'Plan de fabrication du guerrier, vue de face, au crayon',cap:'Plan de fabrication, vue de face'},
+      {src:'images/vintus-guerrier-mobile-3.webp',alt:'Vue de profil, structure interne et étapes de fabrication, au crayon',cap:'Profil, structure et étapes'},
+      {src:'images/vintus-guerrier-mobile-4.webp',alt:'Plan de fabrication du guerrier en rendu réaliste',cap:'Plan de fabrication, rendu'},
+      {src:'images/vintus-guerrier-mobile-5.webp',alt:'Profil, structure, étapes et transport en rendu réaliste',cap:'Profil, structure et transport, rendu'},
+      {src:'images/vintus-guerrier-mobile-6.webp',alt:'Le guerrier en armure de bronze',cap:'Le guerrier en armure'},
+      {video:'https://biblio-eng.github.io/vintus-video/face-a-face-guerriers-leger.mp4',alt:'Les deux guerriers géants face à face, sous le titre Deux géants, une légende',cap:'Deux géants, une légende',poster:'images/face-a-face-affiche.webp',pm:'images/face-a-face-affiche-mobile.webp',vm:'https://biblio-eng.github.io/vintus-video/face-a-face-guerriers-mobile.mp4',rm:'9/16',play:1}]},
+  guerrier2:{
+    d:[
+      {src:'images/vintus-guerrier-ordi-3.webp',alt:'Le guerrier aux fourrures : études et proportions, dessin au trait et rendu réaliste',cap:'Études, dessin au trait et rendu'},
+      {video:'https://biblio-eng.github.io/vintus-video/guerrier-en-marche.mp4',alt:'Animation du guerrier aux fourrures qui marche, dessin au trait',cap:'Le guerrier en marche'},
+      {video:'https://biblio-eng.github.io/vintus-video/face-a-face-guerriers-leger.mp4',alt:'Les deux guerriers géants face à face, sous le titre Deux géants, une légende',cap:'Deux géants, une légende',poster:'images/face-a-face-affiche.webp',pm:'images/face-a-face-affiche-mobile.webp',vm:'https://biblio-eng.github.io/vintus-video/face-a-face-guerriers-mobile.mp4',rm:'9/16',play:1}],
+    m:[
+      {src:'images/vintus-guerrier-mobile-7.webp',alt:'Études et proportions du guerrier aux fourrures',cap:'Études et proportions'},
+      {src:'images/vintus-guerrier-mobile-8.webp',alt:'Dessin au trait du guerrier aux fourrures et à la massue',cap:'Le dessin au trait'},
+      {video:'https://biblio-eng.github.io/vintus-video/guerrier-en-marche.mp4',alt:'Animation du guerrier aux fourrures qui marche, dessin au trait',cap:'Le guerrier en marche'},
+      {src:'images/vintus-guerrier-mobile-9.webp',alt:'Le guerrier aux fourrures en rendu réaliste',cap:'Le guerrier, rendu réaliste'},
+      {video:'https://biblio-eng.github.io/vintus-video/face-a-face-guerriers-leger.mp4',alt:'Les deux guerriers géants face à face, sous le titre Deux géants, une légende',cap:'Deux géants, une légende',poster:'images/face-a-face-affiche.webp',pm:'images/face-a-face-affiche-mobile.webp',vm:'https://biblio-eng.github.io/vintus-video/face-a-face-guerriers-mobile.mp4',rm:'9/16',play:1}]}
+};
+const MOBP='(max-width:760px) and (orientation:portrait)';   // téléphone tenu à la verticale
+const lb=document.getElementById('lb'), track=lb.querySelector('.track'), dotsBox=lb.querySelector('.dots');
+let figs=[], dots=[], cur=0, opener=null, strip=null;
+// film avec bouton play : coupe en fondu le son du site (fenêtre parente), le remet à la fin
+let filmOn=false;
+const siteSon=on=>{if(window.parent!==window)window.parent.postMessage(on?'vintus-son-reprise':'vintus-son-pause','*');};
+// lecture : on attend que le navigateur estime pouvoir tout lire sans coupure (canplaythrough), avec un délai maximum
+const whenReady=(v,cb,max)=>{if(v.readyState>=4){cb();return;}let done=false;const go=()=>{if(done)return;done=true;v.removeEventListener('canplaythrough',go);cb();};v.addEventListener('canplaythrough',go);setTimeout(go,max);};
+const playFilm=(p,v)=>{siteSon(false);filmOn=true;v.preload='auto';try{v.currentTime=0;}catch(_){}v.muted=false;p.classList.add('playing','buffering');
+  whenReady(v,()=>{if(!p.classList.contains('playing'))return;
+    v.play().catch(err=>{if(err&&err.name==='AbortError'){setTimeout(()=>{if(p.classList.contains('playing')&&v.paused)v.play().catch(()=>stopFilm(p,v));},300);return;}stopFilm(p,v);});},12000);};
+const stopFilm=(p,v)=>{delete p.dataset.hold;v.pause();p.classList.remove('playing','buffering');if(filmOn){filmOn=false;siteSon(true);}setTimeout(()=>{if(!p.classList.contains('playing'))v.currentTime=0;},900);};
+const stopFilms=()=>track.querySelectorAll('.player').forEach(p=>stopFilm(p,p.querySelector('video')));
+const place=(dx,anim)=>{if(!strip)return;strip.classList.toggle('drag',!anim);strip.style.transform='translateX(calc('+(-cur*100)+'% + '+(dx||0)+'px))';};
+const show=i=>{stopFilms();cur=(i+figs.length)%figs.length;place(0,true);{const pv=figs[cur]&&figs[cur].querySelector('.player video');if(pv&&pv.preload!=='auto'){pv.preload='auto';try{pv.load();}catch(_){}}}figs.forEach((f,k)=>{f.classList.toggle('on',k===cur);const v=f.querySelector('video');if(v&&!v.closest('.player')){if(k===cur){v.play().catch(()=>{});}else{v.pause();}}});dots.forEach((d,k)=>d.classList.toggle('on',k===cur));};
+const build=g=>{
+  track.innerHTML='';dotsBox.innerHTML='';strip=document.createElement('div');strip.className='strip';track.appendChild(strip);
+  const G=GALERIES[g], list=Array.isArray(G)?G:(matchMedia(MOBP).matches?G.m:G.d);
+  list.forEach((it,k)=>{
+    const f=document.createElement('figure');
+    if(it.play){
+      const mob=matchMedia(MOBP).matches;
+      const p=document.createElement('div');p.className='player';
+      const r=(mob&&it.rm)?it.rm:(it.ratio||'16/9');p.style.aspectRatio=r;p.style.width='min(100vw, calc(100dvh * '+r+'))';
+      const im=document.createElement('img');im.src=(mob&&it.pm)?it.pm:it.poster;im.alt=it.alt;
+      const v=document.createElement('video');v.src=(mob&&it.vm)?it.vm:it.video;v.preload='metadata';v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-label',it.alt);
+      const b=document.createElement('button');b.type='button';b.className='play';b.setAttribute('aria-label','Lancer la vidéo');
+      b.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+      b.addEventListener('click',()=>playFilm(p,v));
+      v.addEventListener('ended',()=>stopFilm(p,v));
+      v.addEventListener('waiting',()=>{if(!p.classList.contains('playing')||p.dataset.hold)return;p.classList.add('buffering');p.dataset.hold='1';v.pause();
+        whenReady(v,()=>{delete p.dataset.hold;if(p.classList.contains('playing'))v.play().catch(()=>{});},8000);});
+      ['playing','timeupdate'].forEach(ev=>v.addEventListener(ev,()=>{if(!v.paused)p.classList.remove('buffering');}));
+      const w=document.createElement('span');w.className='wait';w.setAttribute('aria-hidden','true');
+      p.append(im,v,w,b);
+      const c=document.createElement('figcaption');c.textContent=it.cap;f.append(p,c);strip.appendChild(f);
+      const d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Vidéo '+(k+1));d.addEventListener('click',()=>show(k));dotsBox.appendChild(d);
+      return;
+    }
+    if(it.video){
+      const v=document.createElement('video');v.src=it.video;v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.load();
+      v.setAttribute('playsinline','');v.setAttribute('muted','');v.setAttribute('aria-label',it.alt);
+      const c=document.createElement('figcaption');c.textContent=it.cap;f.append(v,c);strip.appendChild(f);
+      const d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Vidéo '+(k+1));d.addEventListener('click',()=>show(k));dotsBox.appendChild(d);
+      return;
+    }
+    const pic=document.createElement('picture');
+    if(it.d){const so=document.createElement('source');so.media=MOBP;so.srcset=it.m;pic.appendChild(so);}
+    const im=document.createElement('img');im.src=it.src||it.d||it.m;im.alt=it.alt;im.draggable=false;im.decoding='async';pic.appendChild(im);
+    const c=document.createElement('figcaption');c.textContent=it.cap;
+    f.append(pic,c);strip.appendChild(f);
+    const d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Image '+(k+1));d.addEventListener('click',()=>show(k));dotsBox.appendChild(d);
+  });
+  figs=[...strip.children];dots=[...dotsBox.children];
+  const one=figs.length<2;lb.querySelector('.prev').hidden=one;lb.querySelector('.next').hidden=one;
+};
+// plein écran : c'est le site Vintus qui s'en charge (messages vintus-plein-ecran / vintus-plein-ecran-fin)
+const siteFS=on=>{if(window.parent!==window)window.parent.postMessage(on?'vintus-plein-ecran':'vintus-plein-ecran-fin','*');};
+const openLb=g=>{siteFS(true);opener=document.activeElement;build(g);lb.hidden=false;lb.classList.add('open');show(0);document.documentElement.style.overflow='hidden';lb.querySelector('.next').focus();};
+const closeLb=()=>{siteFS(false);stopFilms();lb.querySelectorAll('video').forEach(v=>v.pause());lb.classList.remove('open');lb.hidden=true;document.documentElement.style.overflow='';opener&&opener.focus();};
+document.querySelectorAll('[data-gallery]').forEach(b=>b.addEventListener('click',()=>openLb(b.dataset.gallery)));
+lb.querySelector('.prev').addEventListener('click',()=>show(cur-1));
+lb.querySelector('.next').addEventListener('click',()=>show(cur+1));
+lb.querySelector('.close').addEventListener('click',closeLb);
+let swiped=0;
+lb.addEventListener('click',e=>{if(Date.now()-swiped<400)return;if(e.target===lb||e.target===track)closeLb();});
+addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);if(e.key==='Escape')closeLb();});
+// balayage (doigt ou souris) pour passer d'une image à l'autre ; un simple clic sur l'image ou la vidéo ferme le diaporama
+let sw=null;
+track.addEventListener('pointerdown',e=>{if(e.button>0||e.target.closest('button'))return;sw={x:e.clientX,id:e.pointerId,moved:false,t:e.target};track.setPointerCapture(e.pointerId);});
+track.addEventListener('pointermove',e=>{if(!sw||e.pointerId!==sw.id)return;let dx=e.clientX-sw.x;if(!sw.moved&&Math.abs(dx)<8)return;
+  sw.moved=true;track.classList.add('drag');if((cur===0&&dx>0)||(cur===figs.length-1&&dx<0))dx*=.3;place(dx,false);});
+const endSwipe=e=>{if(!sw||e.pointerId!==sw.id)return;const dx=e.clientX-sw.x,t=sw.t,moved=sw.moved;sw=null;track.classList.remove('drag');
+  if(moved){swiped=Date.now();const w=track.clientWidth;let n=cur;if(Math.abs(dx)>Math.min(80,w*.12))n=cur+(dx<0?1:-1);
+    if(n<0||n>figs.length-1)n=cur;if(n!==cur)show(n);else place(0,true);return;}
+  if(e.type==='pointerup'&&!t.closest('.play')&&t.closest('img,video,picture')){swiped=Date.now();closeLb();}};
+track.addEventListener('pointerup',endSwipe);track.addEventListener('pointercancel',endSwipe);
+track.addEventListener('dragstart',e=>e.preventDefault());
+// Bouton Retour : ferme la fenêtre du site Vintus, ou revient en arrière si la page est ouverte seule
+const HOME='https://vintus.org/';
+document.querySelectorAll('a[data-back]').forEach(a=>{
+  a.href=HOME;
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    if(window.parent !== window){ window.parent.postMessage("vintus-retour","*"); }   // dans la fenêtre du site : on la ferme
+    else if(history.length>1){ history.back(); }                                   // page ouverte seule
+    else{ location.href=HOME; }
+  });
+});
+// clic droit désactivé, avec un message courtois
+const nc=document.getElementById('nocopy'); let ncT;
+document.addEventListener('contextmenu',e=>{
+  e.preventDefault();
+  const x=Math.min(e.clientX+12,innerWidth-320), y=Math.min(e.clientY+12,innerHeight-110);
+  nc.style.left=Math.max(8,x)+'px'; nc.style.top=Math.max(8,y)+'px';
+  nc.classList.add('on'); clearTimeout(ncT); ncT=setTimeout(()=>nc.classList.remove('on'),2500);
+});
+const bg=document.getElementById('burger'), mm=document.getElementById('mmenu');
+const setMenu=o=>{mm.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');};
+bg.addEventListener('click',()=>setMenu(!mm.classList.contains('open')));
+mm.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false);});
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
+document.addEventListener('click',e=>{if(!e.target.closest('.nav'))setMenu(false);});
+}
+</script>
+</body>
+</html>

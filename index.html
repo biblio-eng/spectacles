@@ -1,13 +1,32 @@
 <!DOCTYPE html>
-<!-- spectacles-vintus V46 GitHub — page Spectacles (charte néo-victorienne électrique + carte de présentation Vintus) -->
+<!-- spectacles-vintus V50 GitHub — page Spectacles (charte néo-victorienne électrique + carte de présentation Vintus) -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spectacles de rue – VINTUS Légendarium</title>
+<title>Géants et spectacles de rue – VINTUS Légendarium, manufacture de géants</title>
 <meta name="theme-color" content="#211C19">
-<meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Déambulations, spectacles de rue, location de géants et créations sur mesure : les propositions de la Manufacture VINTUS Légendarium.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="description" content="Géants de 2,70 m à 4,20 m pour vos fêtes, festivals et événements : déambulations, spectacles de rue, location de géants et créations sur mesure. Manufacture basée dans le Gard, déplacements en France et en Europe.">
+<meta name="keywords" content="géant, géants de spectacle, marionnette géante, spectacle de rue, arts de la rue, déambulation, location de géant, création de géant sur mesure, festival, carnaval, fête de village, animation, Gard, Cévennes, Occitanie">
+<link rel="canonical" href="https://vintus.org/spectacles/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="VINTUS Légendarium">
+<meta property="og:title" content="Géants et spectacles de rue – VINTUS Légendarium">
+<meta property="og:description" content="Offrez à votre événement un géant : déambulations, spectacles de rue, location et créations sur mesure. Gard, France et Europe.">
+<meta property="og:url" content="https://vintus.org/spectacles/">
+<meta property="og:image" content="https://vintus.org/spectacles/images/partage-vintus-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"PerformingGroup","name":"VINTUS Légendarium","alternateName":"Manufacture VINTUS Légendarium",
+ "description":"Manufacture de géants de spectacle : déambulations, spectacles de rue, location de géants avec marionnettistes et créations sur mesure.",
+ "url":"https://vintus.org/spectacles/","image":"https://vintus.org/spectacles/images/partage-vintus-2.jpg","email":"cievintus@gmail.com","telephone":"+33 6 51 02 63 83",
+ "address":{"@type":"PostalAddress","streetAddress":"1, chemin de la Trivalle","postalCode":"30170","addressLocality":"Saint-Hippolyte-du-Fort","addressRegion":"Occitanie","addressCountry":"FR"},
+ "areaServed":["France","Europe"],"slogan":"Offrez à votre événement un géant"}
+</script>
 <link rel="icon" href="icons/engrenage-ampoule.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -556,12 +575,21 @@ track.addEventListener('dragstart',e=>e.preventDefault());
   if(!cov||cov.complete)go();else{cov.addEventListener('load',go,{once:true});cov.addEventListener('error',go,{once:true});}})();
 // Bouton Retour : ferme la fenêtre du site Vintus, ou revient en arrière si la page est ouverte seule
 const HOME='https://vintus.org/';
+// D'où vient le visiteur ? Depuis le site VINTUS (fenêtre du site, ou lien suivi depuis vintus.org) → « Retour à la visite du site ».
+// Arrivé en direct (Google, lien envoyé à un organisateur…) → « Visitez le site de VINTUS ».
+const DANS_LE_SITE = window.parent !== window;
+const DEPUIS_LE_SITE = DANS_LE_SITE || (()=>{try{const h=new URL(document.referrer).hostname;return /(^|\.)vintus\.org$|vintus-legendarium(-mobile)?\.blogspot\./.test(h);}catch(_){return false;}})();
+const LIBELLES = DEPUIS_LE_SITE
+  ? {top:'← Retour<span class="long"> à la visite du site</span>', side:'← Retour', bas:'← Retourner à la visite du site'}
+  : {top:'Visitez le site<span class="long"> de VINTUS</span> →', side:'VINTUS →', bas:'Visitez le site de VINTUS →'};
 document.querySelectorAll('a[data-back]').forEach(a=>{
   a.href=HOME;
+  a.innerHTML = a.classList.contains('side') ? LIBELLES.side : a.closest('.backband') ? LIBELLES.bas : LIBELLES.top;
+  if(!DEPUIS_LE_SITE){ a.title='Découvrir le site de la manufacture VINTUS Légendarium'; return; }   // lien normal vers vintus.org
   a.addEventListener('click',e=>{
     e.preventDefault();
-    if(window.parent !== window){ window.parent.postMessage("vintus-retour","*"); }   // dans la fenêtre du site : on la ferme
-    else if(history.length>1){ history.back(); }                                   // page ouverte seule
+    if(DANS_LE_SITE){ window.parent.postMessage("vintus-retour","*"); }   // dans la fenêtre du site : on la ferme
+    else if(history.length>1){ history.back(); }                          // venu du site par un lien : on y retourne
     else{ location.href=HOME; }
   });
 });
